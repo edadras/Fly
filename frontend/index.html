@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>رهگیر پرواز ✈</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✈️</text></svg>" />
+</head>
+<body>
+  <div class="aurora"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">✈</span>
+      <div>
+        <h1>رهگیر پرواز</h1>
+        <p class="subtitle">پایش زنده‌ی پروازها بر پایه‌ی FlightRadar24</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <div class="next-check" id="nextCheck" title="زمان بررسی بعدی">
+        <span class="dot"></span>
+        <span id="nextCheckText">در حال آماده‌سازی…</span>
+      </div>
+      <button class="btn ghost" id="notifyBtn" title="فعال‌سازی اعلان مرورگر">🔔 اعلان‌ها</button>
+      <button class="btn" id="refreshBtn">↻ بررسی الان</button>
+    </div>
+  </header>
+
+  <div id="demoBanner" class="demo-banner hidden">
+    حالت دموی آفلاین فعال است — داده‌ها نمونه‌ای هستند. برای داده‌ی واقعی، دسترسی به
+    <code>api.flightradar24.com</code> را باز کنید و بدون <code>FLY_DEMO</code> اجرا کنید.
+  </div>
+
+  <main class="layout">
+    <section class="panel add-panel">
+      <h2>افزودن پرواز</h2>
+      <form id="addForm" class="add-form" autocomplete="off">
+        <input
+          id="flightInput"
+          class="flight-input"
+          type="text"
+          placeholder="شماره پرواز، مثل IR655 یا BA123"
+          aria-label="شماره پرواز"
+        />
+        <button class="btn primary" type="submit">+ افزودن</button>
+      </form>
+      <p class="hint">
+        شماره پرواز را همان‌طور که در نشانی
+        <code>flightradar24.com/data/flights/&lt;شماره&gt;</code> می‌بینید وارد کنید.
+        سیستم هر <b id="intervalLabel">۱۵</b> دقیقه وضعیت را به‌روزرسانی می‌کند و پس از
+        نشستن، پرواز را از لیست حذف می‌کند.
+      </p>
+      <div id="formMsg" class="form-msg"></div>
+
+      <div class="stats" id="stats">
+        <div class="stat"><span class="stat-num" id="statTotal">۰</span><span>در حال پایش</span></div>
+        <div class="stat"><span class="stat-num" id="statAir">۰</span><span>در پرواز</span></div>
+        <div class="stat"><span class="stat-num delay" id="statDelay">۰</span><span>دارای تاخیر</span></div>
+      </div>
+    </section>
+
+    <section class="panel alerts-panel">
+      <div class="alerts-head">
+        <h2>اخطارها و رویدادها</h2>
+        <button class="btn tiny ghost" id="clearAlertsBtn">پاک‌سازی</button>
+      </div>
+      <ul id="alertsList" class="alerts-list">
+        <li class="empty">هنوز رویدادی ثبت نشده است.</li>
+      </ul>
+    </section>
+  </main>
+
+  <section class="board-wrap">
+    <h2 class="board-title">تابلوی پروازها</h2>
+    <div id="board" class="board">
+      <div class="board-empty" id="boardEmpty">
+        <span class="big">🛫</span>
+        <p>هنوز پروازی اضافه نکرده‌اید. یک شماره پرواز وارد کنید تا پایش آغاز شود.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="board-wrap" id="historyWrap" style="display:none">
+    <h2 class="board-title muted">پروازهای نشسته (تاریخچه)</h2>
+    <div id="history" class="board history"></div>
+  </section>
+
+  <footer class="footer">
+    داده‌ها از FlightRadar24 — این ابزار مستقل است و وابستگی رسمی ندارد.
+  </footer>
+
+  <div id="toasts" class="toasts"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
